@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Rooms Gallery{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Rooms</h2>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Back to booking</a>
+  </div>
+
+  <div class="row">
+    <!-- Standard images (room1, room2) -->
+    <div class="col-6 col-md-4 mb-3">
+      <a href="{{ url_for('index') }}?room_id=1" class="d-block text-decoration-none text-dark">
+        <div class="card">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/room1.jpg') }}" type="image/jpeg">
+            <img src="{{ url_for('static', filename='images/room1.jpg') }}" class="card-img-top" alt="Standard Room 1">
+          </picture>
+          <div class="card-body text-center py-2">
+            <strong>Standard - Image 1</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-4 mb-3">
+      <a href="{{ url_for('index') }}?room_id=1" class="d-block text-decoration-none text-dark">
+        <div class="card">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/room2.jpg') }}" type="image/jpeg">
+            <img src="{{ url_for('static', filename='images/room2.jpg') }}" class="card-img-top" alt="Standard Room 2">
+          </picture>
+          <div class="card-body text-center py-2">
+            <strong>Standard - Image 2</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Deluxe images (room3, room4) -->
+    <div class="col-6 col-md-4 mb-3">
+      <a href="{{ url_for('index') }}?room_id=2" class="d-block text-decoration-none text-dark">
+        <div class="card">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/room3.jpg') }}" type="image/jpeg">
+            <img src="{{ url_for('static', filename='images/room3.jpg') }}" class="card-img-top" alt="Deluxe Room 1">
+          </picture>
+          <div class="card-body text-center py-2">
+            <strong>Deluxe - Image 1</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-4 mb-3">
+      <a href="{{ url_for('index') }}?room_id=2" class="d-block text-decoration-none text-dark">
+        <div class="card">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/room4.jpg') }}" type="image/jpeg">
+            <img src="{{ url_for('static', filename='images/room4.jpg') }}" class="card-img-top" alt="Deluxe Room 2">
+          </picture>
+          <div class="card-body text-center py-2">
+            <strong>Deluxe - Image 2</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Suite images (room5, room6) -->
+    <div class="col-6 col-md-4 mb-3">
+      <a href="{{ url_for('index') }}?room_id=3" class="d-block text-decoration-none text-dark">
+        <div class="card">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/room5.jpg') }}" type="image/jpeg">
+            <img src="{{ url_for('static', filename='images/room5.jpg') }}" class="card-img-top" alt="Suite Room 1">
+          </picture>
+          <div class="card-body text-center py-2">
+            <strong>Suite - Image 1</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-4 mb-3">
+      <a href="{{ url_for('index') }}?room_id=3" class="d-block text-decoration-none text-dark">
+        <div class="card">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/room6.jpg') }}" type="image/jpeg">
+            <img src="{{ url_for('static', filename='images/room6.jpg') }}" class="card-img-top" alt="Suite Room 2">
+          </picture>
+          <div class="card-body text-center py-2">
+            <strong>Suite - Image 2</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+{% endblock %}

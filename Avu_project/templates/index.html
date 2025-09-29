@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Avu Hotel{% endblock %}
+
+{% block content %}
+<section id="rooms" class="mb-4">
+  <h2>Available Rooms</h2>
+  <div class="row">
+    {% for room in rooms %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" class="card-img-top" alt="{{ room.name }}" data-room-id="{{ room.id }}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ room.name }}</h5>
+            <p class="card-text">{{ room.desc }}</p>
+            <p class="mt-auto"><strong>${{ room.price }} / night</strong></p>
+            <button class="btn btn-primary select-room" data-room-id="{{ room.id }}" data-room-name="{{ room.name }}">Book this</button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Book a Room</h2>
+  <form id="bookingForm" action="{{ url_for('submit') }}" method="post" class="row g-3 needs-validation" novalidate>
+    <div class="col-md-6">
+      <label for="name" class="form-label">Full name</label>
+      <input type="text" class="form-control" id="name" name="name" required>
+      <div class="invalid-feedback">Please enter your name.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" required>
+      <div class="invalid-feedback">Please enter a valid email.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="phone" class="form-label">Phone</label>
+      <input type="tel" class="form-control" id="phone" name="phone">
+    </div>
+    <div class="col-md-6">
+      <label for="room_id" class="form-label">Room</label>
+      <select id="room_id" name="room_id" class="form-select" required>
+        <option value="">Choose...</option>
+        {% for room in rooms %}
+          <option value="{{ room.id }}">{{ room.name }} — ${{ room.price }}/night</option>
+        {% endfor %}
+      </select>
+      <div class="invalid-feedback">Please select a room.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="checkin" class="form-label">Check-in</label>
+      <input type="date" class="form-control" id="checkin" name="checkin" required>
+      <div class="invalid-feedback">Please pick a check-in date.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="checkout" class="form-label">Check-out</label>
+      <input type="date" class="form-control" id="checkout" name="checkout" required>
+      <div class="invalid-feedback">Please pick a check-out date.</div>
+    </div>
+
+    <div class="col-12">
+      <button class="btn btn-success" type="submit">Confirm Booking</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

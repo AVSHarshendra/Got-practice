@@ -1,0 +1,4 @@
+/* Minimal custom styles */
+body { background: #f8f9fa; }
+.card img { height: 180px; object-fit: cover; }
+.navbar-brand { font-weight: 700; }

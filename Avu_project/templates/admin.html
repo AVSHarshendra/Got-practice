@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin - Bookings{% endblock %}
+
+{% block content %}
+  <h2>All Bookings</h2>
+  {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>ID</th><th>Name</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Email</th><th>Created</th></tr></thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>{{ b['id'] }}</td>
+              <td>{{ b['name'] }}</td>
+              <td>{{ b['room_name'] }}</td>
+              <td>{{ b['checkin'] }}</td>
+              <td>{{ b['checkout'] }}</td>
+              <td>{{ b['email'] }}</td>
+              <td>{{ b['created_at'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No bookings yet.</p>
+  {% endif %}
+{% endblock %}
+{% extends 'base.html' %}
+
+{% block title %}Admin - Bookings{% endblock %}
+
+{% block content %}
+  <h2>All Bookings</h2>
+  {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>ID</th><th>Name</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Email</th><th>Created</th></tr></thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>{{ b['id'] }}</td>
+              <td>{{ b['name'] }}</td>
+              <td>{{ b['room_name'] }}</td>
+              <td>{{ b['checkin'] }}</td>
+              <td>{{ b['checkout'] }}</td>
+              <td>{{ b['email'] }}</td>
+              <td>{{ b['created_at'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No bookings yet.</p>
+  {% endif %}
+{% endblock %}

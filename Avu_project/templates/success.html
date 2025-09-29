@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed{% endblock %}
+
+{% block content %}
+  <section>
+    <h2>Booking Confirmed</h2>
+    <p>Thank you, <strong>{{ booking['name'] }}</strong>! Your booking has been recorded.</p>
+    <ul class="list-group">
+      <li class="list-group-item">Room: {{ booking['room_name'] }}</li>
+      <li class="list-group-item">Check-in: {{ booking['checkin'] }}</li>
+      <li class="list-group-item">Check-out: {{ booking['checkout'] }}</li>
+      <li class="list-group-item">Email: {{ booking['email'] }}</li>
+      <li class="list-group-item">Phone: {{ booking['phone'] }}</li>
+    </ul>
+    <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Back to Home</a>
+  </section>
+{% endblock %}
